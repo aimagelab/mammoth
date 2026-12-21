@@ -73,7 +73,7 @@ if __name__ == '__main__':
     len_com = math.ceil(len(all_com) / args.per_job)
     basejob_str = 'python utils/main.py' if args.ddp == 0 else f'srun python -m torch.distributed.run --rdzv_backend=c10d --rdzv_endpoint=$MASTER_ADDR:$MASTER_PORT --nnodes=$SLURM_JOB_NUM_NODES --rdzv_id=$SLURM_JOB_ID --nproc_per_node={args.gpus} utils/main.py'
 
-    basejob_str += (' --distributed=ddp' if args.ddp == 1 else ' --distrubuted=post_bt' if args.gpus > 1 else '')
+    basejob_str += (' --distributed=ddp' if args.ddp == 1 else ' --distributed=dp' if args.gpus > 1 else '')
 
     if args.num_workers is not None:
         basejob_str += f' --num_workers={args.num_workers}'
