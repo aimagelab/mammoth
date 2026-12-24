@@ -516,6 +516,7 @@ class Buffer:
             assert hasattr(self, 'task_labels') or cpt is not None
             assert hasattr(self, 'task_labels') or hasattr(self, 'labels')
             samples_mask = (self.task_labels != mask_task_out) if hasattr(self, 'task_labels') else self.labels // cpt != mask_task_out
+            samples_mask[len(self):] = False  # ignore the slots that have not been filled yet
 
         num_avail_samples = self.examples.shape[0] if mask_task_out is None else samples_mask.sum().item()
         num_avail_samples = min(self.num_seen_examples, num_avail_samples)
