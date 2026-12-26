@@ -194,11 +194,7 @@ class ICarl(ContinualModel):
         buf_data = buffer.get_all_data(transform, device=self.device)
         examples, labels = buf_data[0], buf_data[1]
         for _y in self.classes_so_far:
-            x_buf = torch.stack(
-                [examples[i]
-                 for i in range(0, len(examples))
-                 if labels[i].cpu() == _y]
-            ).to(self.device)
+            x_buf = examples[labels == _y]
             with bn_track_stats(self, False):
                 allt = []
                 allt_flipped = []
